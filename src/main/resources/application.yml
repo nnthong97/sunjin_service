@@ -1,0 +1,25 @@
+server:
+  port: 3000
+
+spring:
+  application:
+    name: monitoring-system
+  jackson:
+    default-property-inclusion: non_null
+
+monitoring:
+  simulator:
+    enabled: true
+    interval: 1s
+    trend-window-size: 96
+  cors:
+    allowed-origins:
+      - http://localhost:4200
+      - http://127.0.0.1:4200
+  influx:
+    enabled: true
+    url: http://localhost:8086
+    token: local-dev-token
+    org: sunjin
+    bucket: monitoring
+    write-timeout: 2s
